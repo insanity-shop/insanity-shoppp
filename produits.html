@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Produits Insanity Shop — injecteur et spoofer undetected pour Fortnite, Warzone, Valorant.">
+  <title>Produits — Insanity Shop</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    main { padding:110px 8% 80px; position:relative; z-index:1; }
+    .page-title { text-align:center; margin-bottom:56px; }
+    .page-title h1 {
+      font-size:clamp(2rem,5vw,3.2rem); font-weight:800;
+      background:linear-gradient(135deg,#f0abfc,#c026d3,#a855f7,#ef4444);
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .page-title p { color:var(--muted); margin-top:8px; }
+
+    .products-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:26px;
+      max-width:900px;
+      margin:0 auto 70px;
+    }
+    @media(max-width:640px){
+      .products-grid { grid-template-columns:1fr; }
+    }
+    .product-card {
+      background:rgba(8,0,16,0.92);
+      border:1px solid rgba(192,38,211,0.22);
+      border-radius:20px; overflow:hidden;
+      transition:transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform:translateY(-6px);
+      border-color:rgba(192,38,211,0.55);
+      box-shadow:0 14px 44px rgba(192,38,211,0.18), 0 0 60px rgba(220,38,38,0.08);
+    }
+    .product-img { width:100%; height:200px; object-fit:cover; object-position:center top; display:block; }
+    .product-body { padding:24px; }
+    .badge-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .product-name { font-size:1.4rem; font-weight:700; margin-bottom:5px; }
+    .product-rating { color:#fbbf24; font-size:0.95rem; margin-bottom:11px; }
+    .product-rating span { color:var(--muted); font-size:0.8rem; }
+    .product-price {
+      font-size:1.6rem; font-weight:800;
+      background:linear-gradient(90deg,#c026d3,#a855f7,#ef4444);
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:12px;
+    }
+    .product-price small { font-size:0.85rem; color:var(--muted); font-weight:400;
+      -webkit-text-fill-color:var(--muted); }
+    .product-desc { color:var(--muted); font-size:0.87rem; line-height:1.6; margin-bottom:16px; }
+    .features { list-style:none; margin-bottom:20px; display:flex; flex-direction:column; gap:7px; }
+    .features li { font-size:0.87rem; color:#d1d5db; display:flex; align-items:center; gap:8px; }
+    .features li::before { content:'✓'; color:#22c55e; font-weight:700; flex-shrink:0; }
+    .product-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn-buy {
+      flex:1; padding:12px 16px;
+      background:linear-gradient(90deg,#c026d3,#a855f7,#dc2626);
+      color:#fff; border:none; border-radius:50px;
+      font-size:0.92rem; font-weight:700; cursor:pointer;
+      text-decoration:none; text-align:center;
+      transition:transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-buy:hover { transform:scale(1.03); box-shadow:0 0 24px rgba(192,38,211,0.5), 0 0 24px rgba(220,38,38,0.3); }
+    .btn-info {
+      padding:12px 18px;
+      background:rgba(255,255,255,0.06);
+      color:#d8b4fe; border:1px solid rgba(192,38,211,0.3);
+      border-radius:50px; font-size:0.92rem; font-weight:600;
+      cursor:pointer; transition:background 0.15s;
+    }
+    .btn-info:hover { background:rgba(192,38,211,0.15); }
+    .badge-yellow { background:#f59e0b; color:#000; }
+
+    /* Modal */
+    .modal-overlay {
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,0.78); backdrop-filter:blur(8px);
+      z-index:3000; align-items:center; justify-content:center; padding:20px;
+    }
+    .modal-overlay.open { display:flex; }
+    .modal {
+      background:rgba(18,0,36,0.97);
+      border:1px solid rgba(192,38,211,0.4);
+      border-radius:22px; padding:36px;
+      max-width:560px; width:100%;
+      animation:fadeUp 0.25s ease;
+      position:relative;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+    .modal h2 { font-size:1.5rem; font-weight:700; margin-bottom:16px; color:#e0b0ff; }
+    .modal p { color:var(--muted); font-size:0.9rem; line-height:1.7; margin-bottom:8px; }
+    .modal strong { color:#d8b4fe; }
+    .modal-close {
+      position:absolute; top:14px; right:18px;
+      background:none; border:none; color:#6b7280;
+      font-size:1.4rem; cursor:pointer; transition:color 0.2s;
+    }
+    .modal-close:hover { color:#fff; }
+    .modal-actions { margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+<div id="snow"></div>
+
+<header>
+  <a href="index.html" class="logo" data-sitename>INSANITY SHOP</a>
+  <nav>
+    <a href="index.html" class="btn-nav btn-home">← Accueil</a>
+    <a href="status.html" class="btn-nav btn-home">Status</a>
+    <a href="#" class="btn-nav btn-discord" data-discord rel="noopener noreferrer" target="_blank">Discord</a>
+  </nav>
+</header>
+
+<main>
+  <div class="page-title" data-reveal>
+    <h1>Nos Produits</h1>
+    <p>Mis à jour quotidiennement — 0 ban signalé</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card" data-reveal>
+      <img class="product-img" src="https://i.imgur.com/kDFZ90m.png" alt="Insanity Injecteur" width="520" height="150" loading="lazy">
+      <div class="product-body">
+        <div class="badge-row">
+          <span class="badge badge-green">UNDETECTED</span>
+          <span class="badge badge-purple">Externe</span>
+          <span class="badge badge-gray">Updated today</span>
+        </div>
+        <div class="product-name">Insanity Injecteur</div>
+        <div class="product-rating">★★★★★ <span>5.0 (247 avis)</span></div>
+        <div class="product-price">Prix sur Discord <small>/ ticket</small></div>
+        <p class="product-desc">Notre injecteur phare — rapide, stable et indétectable face aux dernières versions des anticheats.</p>
+        <ul class="features">
+          <li>Compatible EAC, BattlEye, Vanguard</li>
+          <li>Mise à jour quotidienne automatique</li>
+          <li>Support 24/7 inclus</li>
+          <li>Installation en moins de 2 minutes</li>
+          <li>Guide de démarrage fourni</li>
+        </ul>
+        <div class="product-actions">
+          <a href="#" class="btn-buy" data-discord rel="noopener noreferrer" target="_blank">Acheter sur Discord →</a>
+          <button class="btn-info" onclick="openModal('injecteur')">Info</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-reveal data-delay="1">
+      <img class="product-img" src="https://i.imgur.com/TbqDo1O.png" alt="Insanity Spoofer" width="520" height="120" loading="lazy">
+      <div class="product-body">
+        <div class="badge-row">
+          <span class="badge badge-green">UNDETECTED</span>
+          <span class="badge badge-purple">HWID</span>
+          <span class="badge badge-gray">Permanent</span>
+        </div>
+        <div class="product-name">Insanity Spoofer</div>
+        <div class="product-rating">★★★★★ <span>5.0 (89 avis)</span></div>
+        <div class="product-price">Prix sur Discord <small>/ ticket</small></div>
+        <p class="product-desc">Spoofe ton HWID, MAC, Disk et BIOS en quelques secondes pour contourner les bans permanents.</p>
+        <ul class="features">
+          <li>BIOS, CPU, Motherboard, MAC, Disk</li>
+          <li>Spoof permanent ou temporaire</li>
+          <li>Compatible Windows 10 / 11 (x64)</li>
+          <li>Support inclus</li>
+          <li>Résultats immédiats</li>
+        </ul>
+        <div class="product-actions">
+          <a href="#" class="btn-buy" data-discord rel="noopener noreferrer" target="_blank">Acheter sur Discord →</a>
+          <button class="btn-info" onclick="openModal('spoofer')">Info</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-reveal data-delay="2">
+      <img class="product-img" src="https://i.imgur.com/3AdTECG.png" alt="Insanity Script Fluxo PvP" width="520" height="200" loading="lazy">
+      <div class="product-body">
+        <div class="badge-row">
+          <span class="badge badge-yellow">BETA</span>
+          <span class="badge badge-purple">Roblox</span>
+          <span class="badge badge-green">UNDETECTED</span>
+        </div>
+        <div class="product-name">Insanity Script — Fluxo PvP</div>
+        <div class="product-rating">★★★★★ <span>5.0 (12 avis)</span></div>
+        <div class="product-price">Prix sur Discord <small>/ ticket</small></div>
+        <p class="product-desc">Script Roblox orienté PvP pour Fluxo — aimbot, ESP et bien plus. Actuellement en bêta, mis à jour régulièrement.</p>
+        <ul class="features">
+          <li>Aimbot</li>
+          <li>Unlock All Stats</li>
+          <li>Stat Modifier</li>
+          <li>ESP Joueurs</li>
+          <li>Misc (options diverses)</li>
+        </ul>
+        <div class="product-actions">
+          <a href="#" class="btn-buy" data-discord rel="noopener noreferrer" target="_blank">Acheter sur Discord →</a>
+          <button class="btn-info" onclick="openModal('fluxo')">Info</button>
+          <button class="btn-info" onclick="openModal('executors')">⚙️ Executors</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq" data-reveal>
+    <h2>FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Qu'est-ce qu'un injecteur ? <span class="arrow">▼</span></div><div class="faq-a">Un injecteur injecte du code dans le processus du jeu de manière externe et indétectable pour ajouter des fonctionnalités.</div></div>
+      <div class="faq-item"><div class="faq-q">Est-ce safe ? <span class="arrow">▼</span></div><div class="faq-a">Oui. Nos produits sont mis à jour quotidiennement. Aucun ban signalé depuis le lancement.</div></div>
+      <div class="faq-item"><div class="faq-q">Comment acheter ? <span class="arrow">▼</span></div><div class="faq-a">Rejoins le Discord et ouvre un ticket dans #achat. Notre équipe te répond rapidement.</div></div>
+      <div class="faq-item"><div class="faq-q">Y a-t-il un remboursement ? <span class="arrow">▼</span></div><div class="faq-a">Les achats sont définitifs sauf problème technique de notre côté. Notre support résout tout problème.</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <a href="#" class="btn-buy" id="modal-discord" data-discord rel="noopener noreferrer" target="_blank">Acheter sur Discord</a>
+      <button class="btn-info" onclick="closeModal()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 <span data-sitename>Insanity Shop</span></span>
+  <span><a href="index.html">Accueil</a> · <a href="status.html">Status</a> · <a href="faq.html">FAQ</a> · <a href="cgv.html">CGV</a> · <a href="#" data-discord rel="noopener noreferrer" target="_blank">Discord</a></span>
+  <span>For educational purposes only</span>
+</footer>
+
+<div id="cookie-banner">
+  <span>Ce site utilise des cookies. <a href="cgv.html">En savoir plus</a></span>
+  <button id="accept-cookies">Accepter</button>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+  const modals = {
+    injecteur:{title:'Insanity Injecteur',body:`<p>L'Insanity Injecteur est notre outil principal — injection externe, indétectable.</p><p><strong>Compatible :</strong> Fortnite, Warzone, Apex Legends, Valorant, Rust</p><p><strong>Anticheat :</strong> EasyAntiCheat, BattlEye, Vanguard</p><p><strong>Mise à jour :</strong> Quotidienne, automatique</p><p>Pour le prix et l'achat, ouvre un ticket sur notre Discord.</p>`},
+    spoofer:{title:'Insanity Spoofer',body:`<p>Randomise tous tes identifiants matériels pour contourner les bans HWID permanents.</p><p><strong>Composants :</strong> BIOS, CPU, Motherboard, smBIOS, MAC, Disk</p><p><strong>OS :</strong> Windows 10 / 11 (x64)</p><p><strong>Mode :</strong> Permanent ou temporaire</p><p>Pour le prix et l'achat, ouvre un ticket sur notre Discord.</p>`},
+    fluxo:{title:'Insanity Script — Fluxo PvP',body:`<img src="https://i.imgur.com/7pqD7B2.png" style="width:100%;border-radius:10px;margin-bottom:14px;"><p>Script Roblox PvP pour Fluxo, actuellement en <strong>bêta</strong>. Mis à jour régulièrement.</p><p><strong>Fonctionnalités :</strong> Aimbot, Unlock All Stats, Stat Modifier, ESP, Misc</p><p><strong>Statut :</strong> Undetected — Bêta active</p><p>Pour le prix et l'achat, ouvre un ticket sur notre Discord.</p>`},
+    executors:{title:'⚙️ Executors compatibles',body:`<p>Le script Fluxo PvP est compatible avec les executors suivants :</p><p><strong>✓ Xeno</strong> &nbsp;<span style="background:#22c55e;color:#000;padding:2px 10px;border-radius:50px;font-size:0.75rem;font-weight:700;">FREE</span></p><p><strong>✓ Potassium</strong> &nbsp;<span style="background:#a855f7;color:#fff;padding:2px 10px;border-radius:50px;font-size:0.75rem;font-weight:700;">PAID</span></p><p><strong>✓ Volt</strong> &nbsp;<span style="background:#a855f7;color:#fff;padding:2px 10px;border-radius:50px;font-size:0.75rem;font-weight:700;">PAID</span></p><p style="margin-top:12px;font-size:0.82rem;">D'autres executors peuvent fonctionner. Contacte le support si le tien n'est pas listé.</p>`}
+  };
+  function openModal(id){
+    const m=modals[id];
+    document.getElementById('modal-title').textContent=m.title;
+    document.getElementById('modal-body').innerHTML=m.body;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+  document.getElementById('modal').addEventListener('click',e=>{
+    if(e.target===document.getElementById('modal')) closeModal();
+  });
+</script>
+</body>
+</html>

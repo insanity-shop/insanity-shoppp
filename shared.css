@@ -1,0 +1,242 @@
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --purple:     #c026d3;
+  --purple-l:   #a855f7;
+  --red:        #dc2626;
+  --red-l:      #ef4444;
+  --purple-dim: rgba(192,38,211,0.15);
+  --bg:         #000000;
+  --card-bg:    rgba(12,0,20,0.92);
+  --text:       #f3f4f6;
+  --muted:      #9ca3af;
+  --sep:        rgba(192,38,211,0.2);
+}
+
+body {
+  background: #000;
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Futuristic canvas background ───────────────────────────────────────── */
+#bg-canvas {
+  position:fixed; inset:0;
+  pointer-events:none; z-index:0;
+  width:100%; height:100%;
+}
+
+/* radial glow rouge-violet au centre */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(160,20,40,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 35% at 50% 35%, rgba(192,38,211,0.10) 0%, transparent 65%);
+}
+
+/* ── Particles (remplace snow) ───────────────────────────────────────────── */
+#snow { position:fixed; inset:0; pointer-events:none; z-index:1; }
+.flake {
+  position:absolute;
+  border-radius:50%;
+  animation: floatUp linear infinite;
+  user-select:none;
+}
+@keyframes floatUp {
+  from { transform:translateY(105vh) scale(1); opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:0.6; }
+  to   { transform:translateY(-20px) scale(0.5); opacity:0; }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+header {
+  position:fixed; top:0; width:100%;
+  padding:0 8%;
+  height:68px;
+  display:flex; justify-content:space-between; align-items:center;
+  z-index:1000;
+  background:rgba(4,0,12,0.72);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid rgba(192,38,211,0.18);
+  box-shadow:0 1px 0 rgba(192,38,211,0.08), 0 4px 32px rgba(0,0,0,0.45);
+  transition:background 0.3s;
+}
+
+/* subtle animated top accent line */
+header::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, transparent 0%, #c026d3 25%, #a855f7 50%, #dc2626 75%, transparent 100%);
+  opacity:0.8;
+}
+
+.logo {
+  font-size:1.6rem; font-weight:800;
+  background:linear-gradient(100deg,#f0abfc 0%,#c026d3 35%,#a855f7 65%,#ef4444 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:2px; text-decoration:none;
+  position:relative;
+  text-shadow:none;
+  transition:filter 0.2s;
+}
+.logo:hover { filter:brightness(1.15); }
+
+/* logo glow dot */
+.logo::after {
+  content:'';
+  position:absolute; bottom:-3px; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(192,38,211,0.5),transparent);
+  border-radius:50%;
+}
+
+nav { display:flex; gap:8px; align-items:center; }
+
+.btn-nav {
+  padding:8px 20px; border-radius:50px;
+  font-size:0.85rem; font-weight:600;
+  border:none; cursor:pointer; text-decoration:none;
+  transition:transform 0.18s, box-shadow 0.18s, background 0.18s, border-color 0.18s;
+  display:inline-flex; align-items:center; gap:6px;
+  position:relative; overflow:hidden;
+  letter-spacing:0.3px;
+}
+
+/* shimmer sweep on hover */
+.btn-nav::after {
+  content:'';
+  position:absolute; top:0; left:-100%; width:60%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+  transition:left 0.35s ease;
+}
+.btn-nav:hover::after { left:150%; }
+.btn-nav:hover { transform:translateY(-2px); }
+.btn-nav:active { transform:translateY(0); }
+
+.btn-discord {
+  background:linear-gradient(135deg,#5865F2,#4752c4);
+  color:#fff;
+  box-shadow:0 2px 12px rgba(88,101,242,0.3);
+}
+.btn-discord:hover {
+  box-shadow:0 4px 20px rgba(88,101,242,0.55);
+}
+
+.btn-home {
+  background:rgba(192,38,211,0.1);
+  color:#d8b4fe;
+  border:1px solid rgba(192,38,211,0.28);
+  box-shadow:0 0 0 rgba(192,38,211,0);
+}
+.btn-home:hover {
+  background:rgba(192,38,211,0.2);
+  border-color:rgba(192,38,211,0.55);
+  box-shadow:0 4px 18px rgba(192,38,211,0.2);
+  color:#f0abfc;
+}
+
+.btn-products {
+  background:linear-gradient(135deg,#c026d3,#a855f7);
+  color:#fff;
+  box-shadow:0 2px 14px rgba(192,38,211,0.35);
+}
+.btn-products:hover {
+  box-shadow:0 4px 24px rgba(192,38,211,0.6);
+}
+
+/* active page indicator */
+.btn-nav.active {
+  background:linear-gradient(135deg,#c026d3,#a855f7) !important;
+  color:#fff !important;
+  border-color:transparent !important;
+  box-shadow:0 2px 16px rgba(192,38,211,0.45);
+}
+
+/* ── Scroll reveal ───────────────────────────────────────────────────────── */
+[data-reveal] {
+  opacity:0; transform:translateY(28px);
+  transition:opacity 0.55s ease, transform 0.55s ease;
+}
+[data-reveal].revealed { opacity:1; transform:translateY(0); }
+[data-reveal][data-delay="1"] { transition-delay:0.1s; }
+[data-reveal][data-delay="2"] { transition-delay:0.2s; }
+[data-reveal][data-delay="3"] { transition-delay:0.3s; }
+[data-reveal][data-delay="4"] { transition-delay:0.4s; }
+
+/* ── FAQ ─────────────────────────────────────────────────────────────────── */
+.faq { padding:70px 8%; position:relative; z-index:1; }
+.faq h2 { text-align:center; font-size:2rem; font-weight:700;
+          margin-bottom:38px; color:#e0b0ff; }
+.faq-list { max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+.faq-item {
+  background:rgba(192,38,211,0.1);
+  border:1px solid rgba(192,38,211,0.22);
+  border-radius:14px; overflow:hidden; cursor:pointer;
+  transition:border-color 0.2s;
+}
+.faq-item:hover { border-color:rgba(192,38,211,0.5); }
+.faq-q {
+  padding:17px 22px; display:flex;
+  justify-content:space-between; align-items:center;
+  font-weight:600; font-size:0.97rem;
+}
+.faq-q .arrow { color:#a855f7; transition:transform 0.3s; }
+.faq-a {
+  max-height:0; overflow:hidden;
+  transition:max-height 0.35s ease, padding 0.3s;
+  padding:0 22px; color:var(--muted); font-size:0.9rem; line-height:1.65;
+}
+.faq-item.open .faq-a { max-height:200px; padding:0 22px 17px; }
+.faq-item.open .arrow { transform:rotate(180deg); }
+
+/* ── Cookie banner ───────────────────────────────────────────────────────── */
+#cookie-banner {
+  display:none;
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+  background:rgba(15,0,28,0.95);
+  border:1px solid rgba(192,38,211,0.4);
+  border-radius:16px; padding:18px 24px;
+  z-index:5000; align-items:center; gap:18px;
+  max-width:600px; width:calc(100% - 40px);
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  font-size:0.85rem; color:var(--muted);
+}
+#cookie-banner a { color:#a855f7; }
+#accept-cookies {
+  padding:9px 22px; background:linear-gradient(90deg,#c026d3,#a855f7);
+  color:#fff; border:none; border-radius:50px;
+  font-size:0.85rem; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+footer {
+  background:rgba(0,0,0,0.7);
+  border-top:1px solid var(--sep);
+  padding:28px 8%;
+  display:flex; flex-wrap:wrap; gap:12px;
+  justify-content:space-between; align-items:center;
+  position:relative; z-index:1;
+  font-size:0.82rem; color:#4b5563;
+}
+footer a { color:#a855f7; text-decoration:none; }
+footer a:hover { color:#c026d3; }
+
+/* ── Utilities ───────────────────────────────────────────────────────────── */
+.badge {
+  padding:4px 14px; border-radius:50px; font-size:0.75rem; font-weight:700;
+  display:inline-block;
+}
+.badge-green  { background:#22c55e; color:#000; }
+.badge-purple { background:rgba(192,38,211,0.22); color:#d8b4fe;
+                border:1px solid rgba(192,38,211,0.4); }
+.badge-gray   { background:rgba(255,255,255,0.06); color:#9ca3af;
+                border:1px solid rgba(255,255,255,0.1); }
+.badge-red    { background:rgba(220,38,38,0.22); color:#fca5a5;
+                border:1px solid rgba(220,38,38,0.4); }
