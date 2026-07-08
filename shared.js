@@ -1,17 +1,6 @@
 // ── Shared utilities ─────────────────────────────────────────────────────────
 
-// Pause animation when tab is hidden
-let _rafId = null;
-function pauseableRAF(fn) {
-  function loop() {
-    if (!document.hidden) fn();
-    _rafId = requestAnimationFrame(loop);
-  }
-  _rafId = requestAnimationFrame(loop);
-  return () => cancelAnimationFrame(_rafId);
-}
-
-// Futuristic canvas background (lines + particles)
+// Futuristic canvas - nodes connected by lines (like Onyx style)
 function initBgCanvas() {
   const canvas = document.createElement('canvas');
   canvas.id = 'bg-canvas';
@@ -26,107 +15,88 @@ function initBgCanvas() {
   resize();
   window.addEventListener('resize', resize);
 
-  // Grid lines
-  const lines = [];
-  const LINE_COUNT = 18;
-  for (let i = 0; i < LINE_COUNT; i++) {
-    lines.push({
-      x: Math.random() * 1.4 - 0.2,   // normalized 0-1
-      y: Math.random() * 1.4 - 0.2,
-      angle: Math.random() * Math.PI * 2,
-      speed: 0.00008 + Math.random() * 0.00012,
-      length: 0.15 + Math.random() * 0.35,
-      opacity: 0.04 + Math.random() * 0.08,
-      color: Math.random() > 0.5 ? '192,38,211' : '220,38,38',
-      width: 0.5 + Math.random() * 0.8,
+  const NODE_COUNT = 70;
+  const nodes = [];
+  for (let i = 0; i < NODE_COUNT; i++) {
+    nodes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      r: Math.random() > 0.85 ? 2.5 : 1,
+      bright: Math.random() > 0.85,
     });
   }
 
-  // Particles
-  const particles = [];
-  const PART_COUNT = 55;
-  for (let i = 0; i < PART_COUNT; i++) {
-    particles.push({
-      x: Math.random(),
-      y: Math.random(),
-      r: 1 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.0003,
-      vy: -0.0001 - Math.random() * 0.0002,
-      opacity: 0.15 + Math.random() * 0.5,
-      color: Math.random() > 0.4 ? '220,38,38' : '192,38,211',
-    });
-  }
+  const MAX_DIST = 180;
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-
-    // Lines
-    for (const l of lines) {
-      l.x += Math.cos(l.angle) * l.speed;
-      l.y += Math.sin(l.angle) * l.speed;
-      if (l.x < -0.4 || l.x > 1.4 || l.y < -0.4 || l.y > 1.4) {
-        l.x = Math.random(); l.y = Math.random();
-      }
-      const x1 = l.x * W;
-      const y1 = l.y * H;
-      const x2 = x1 + Math.cos(l.angle) * l.length * W;
-      const y2 = y1 + Math.sin(l.angle) * l.length * H;
-      const grad = ctx.createLinearGradient(x1, y1, x2, y2);
-      grad.addColorStop(0, `rgba(${l.color},0)`);
-      grad.addColorStop(0.5, `rgba(${l.color},${l.opacity})`);
-      grad.addColorStop(1, `rgba(${l.color},0)`);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = l.width;
-      ctx.stroke();
+    for (const n of nodes) {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < -50) n.x = W + 50;
+      if (n.x > W+50) n.x = -50;
+      if (n.y < -50) n.y = H + 50;
+      if (n.y > H+50) n.y = -50;
     }
-
-    // Particles
-    for (const p of particles) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
-      if (p.x < -0.02 || p.x > 1.02) { p.x = Math.random(); }
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i+1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < MAX_DIST) {
+          const alpha = (1 - dist/MAX_DIST) * 0.35;
+          const useRed = (i + j) % 3 === 0;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = useRed ? `rgba(220,38,38,${alpha})` : `rgba(168,85,247,${alpha})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+    }
+    for (const n of nodes) {
       ctx.beginPath();
-      ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.color},${p.opacity})`;
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+      if (n.bright) {
+        ctx.fillStyle = 'rgba(220,38,38,1)';
+        ctx.shadowColor = 'rgba(220,38,38,1)';
+        ctx.shadowBlur = 10;
+      } else {
+        ctx.fillStyle = 'rgba(200,180,255,0.55)';
+        ctx.shadowBlur = 0;
+      }
       ctx.fill();
+      ctx.shadowBlur = 0;
     }
     requestAnimationFrame(draw);
   }
   draw();
 }
 
-// Snow (kept for compatibility but replaced by canvas particles)
-function initSnow(count = 0) {
-  // No-op — particles handled by canvas
-}
+function initSnow(count = 0) {}
 
 // Animated counter
 function animateCounter(el, target, duration = 1800) {
   let start = null;
-  const from = 0;
   function step(ts) {
     if (!start) start = ts;
     const progress = Math.min((ts - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
     el.textContent = Math.floor(eased * target).toLocaleString('fr-FR');
     if (progress < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
 
-// Intersection observer for scroll animations
+// Scroll reveal
 function initScrollReveal() {
   const els = document.querySelectorAll('[data-reveal]');
   if (!els.length) return;
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('revealed');
-        obs.unobserve(e.target);
-      }
+      if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
     });
   }, { threshold: 0.12 });
   els.forEach(el => obs.observe(el));
@@ -158,15 +128,11 @@ function initCookies() {
 // Apply discord links from config
 function applyConfig() {
   if (typeof SITE_CONFIG === 'undefined') return;
-  document.querySelectorAll('[data-discord]').forEach(el => {
-    el.href = SITE_CONFIG.discordUrl;
-  });
-  document.querySelectorAll('[data-sitename]').forEach(el => {
-    el.textContent = SITE_CONFIG.siteName;
-  });
+  document.querySelectorAll('[data-discord]').forEach(el => { el.href = SITE_CONFIG.discordUrl; });
+  document.querySelectorAll('[data-sitename]').forEach(el => { el.textContent = SITE_CONFIG.siteName; });
 }
 
-// Mark current page nav link as active
+// Active nav
 function initActiveNav() {
   const page = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.btn-nav[href]').forEach(link => {
@@ -175,16 +141,12 @@ function initActiveNav() {
   });
 }
 
-// Header scroll density: deepen background on scroll
+// Header scroll
 function initHeaderScroll() {
   const hdr = document.querySelector('header');
   if (!hdr) return;
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 10) {
-      hdr.style.background = 'rgba(4,0,12,0.90)';
-    } else {
-      hdr.style.background = 'rgba(4,0,12,0.72)';
-    }
+    hdr.style.background = window.scrollY > 10 ? 'rgba(4,0,12,0.92)' : 'rgba(4,0,12,0.72)';
   }, { passive: true });
 }
 

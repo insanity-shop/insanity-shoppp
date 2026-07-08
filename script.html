@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script Gratuit — Insanity Shop</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    main { padding:110px 8% 80px; position:relative; z-index:1; max-width:900px; margin:0 auto; }
+    .script-header { text-align:center; margin-bottom:40px; }
+    .script-header h1 {
+      font-size:clamp(1.8rem,4vw,2.8rem); font-weight:800;
+      background:linear-gradient(135deg,#f0abfc,#c026d3,#a855f7,#ef4444);
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:10px;
+    }
+    .script-header p { color:var(--muted); font-size:0.95rem; }
+
+    .script-box {
+      background:rgba(8,0,16,0.92);
+      border:1px solid rgba(192,38,211,0.25);
+      border-radius:16px; overflow:hidden;
+      position:relative;
+    }
+    .script-box-header {
+      background:rgba(192,38,211,0.08);
+      border-bottom:1px solid rgba(192,38,211,0.18);
+      padding:14px 20px;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .script-box-header span { font-size:0.85rem; color:#d8b4fe; font-weight:600; }
+    .copy-btn {
+      padding:8px 20px;
+      background:linear-gradient(90deg,#c026d3,#a855f7,#dc2626);
+      color:#fff; border:none; border-radius:50px;
+      font-size:0.85rem; font-weight:700; cursor:pointer;
+      transition:transform 0.15s, box-shadow 0.15s;
+    }
+    .copy-btn:hover { transform:scale(1.04); box-shadow:0 0 18px rgba(192,38,211,0.5); }
+    .copy-btn.copied { background:linear-gradient(90deg,#22c55e,#16a34a); }
+
+    pre {
+      margin:0; padding:24px 20px;
+      overflow-x:auto;
+      font-family:'Consolas','Monaco',monospace;
+      font-size:0.82rem; line-height:1.6;
+      color:#a5f3fc;
+      white-space:pre-wrap;
+      word-break:break-word;
+      max-height:520px;
+      overflow-y:auto;
+    }
+    pre::-webkit-scrollbar { width:6px; height:6px; }
+    pre::-webkit-scrollbar-track { background:rgba(0,0,0,0.2); }
+    pre::-webkit-scrollbar-thumb { background:rgba(192,38,211,0.4); border-radius:3px; }
+
+    .warning-box {
+      background:rgba(220,38,38,0.08);
+      border:1px solid rgba(220,38,38,0.25);
+      border-radius:12px; padding:16px 20px;
+      margin-bottom:24px;
+      font-size:0.87rem; color:#fca5a5;
+    }
+    .warning-box strong { color:#ef4444; }
+
+    .back-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 24px;
+      background:rgba(192,38,211,0.1);
+      color:#d8b4fe; border:1px solid rgba(192,38,211,0.3);
+      border-radius:50px; font-size:0.88rem; font-weight:600;
+      text-decoration:none; margin-bottom:28px;
+      transition:background 0.2s;
+    }
+    .back-btn:hover { background:rgba(192,38,211,0.2); color:#fff; }
+  </style>
+</head>
+<body>
+<div id="snow"></div>
+<header>
+  <a href="index.html" class="logo" data-sitename>INSANITY SHOP</a>
+  <nav>
+    <a href="index.html" class="btn-nav btn-home">← Accueil</a>
+    <a href="produits.html" class="btn-nav btn-home">Produits</a>
+    <a href="#" class="btn-nav btn-discord" data-discord rel="noopener noreferrer" target="_blank">Discord</a>
+  </nav>
+</header>
+
+<main>
+  <a href="produits.html" class="back-btn">← Retour aux produits</a>
+
+  <div class="script-header" data-reveal>
+    <h1>Insanity Script — Fluxo PvP</h1>
+    <p>Script gratuit — Copie et colle dans ton executor</p>
+  </div>
+
+  <div class="warning-box" data-reveal>
+    <strong>⚠️ Attention :</strong> Ce script nécessite un executor Roblox compatible (Xeno, Potassium, Volt). Pour educational purposes only.
+  </div>
+
+  <div class="script-box" data-reveal>
+    <div class="script-box-header">
+      <span>📄 Insanity_FluxoPvP.lua</span>
+      <button class="copy-btn" id="copyBtn" onclick="copyScript()">Copier le script</button>
+    </div>
+    <pre id="scriptContent">loadstring(game:HttpGet("https://pastebin.com/raw/eWvmESea"))()</pre>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 <span data-sitename>Insanity Shop</span></span>
+  <span><a href="index.html">Accueil</a> · <a href="produits.html">Produits</a> · <a href="status.html">Status</a> · <a href="#" data-discord rel="noopener noreferrer" target="_blank">Discord</a></span>
+  <span>For educational purposes only</span>
+</footer>
+
+<div id="cookie-banner">
+  <span>Ce site utilise des cookies. <a href="cgv.html">En savoir plus</a></span>
+  <button id="accept-cookies">Accepter</button>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+function copyScript() {
+  const text = document.getElementById('scriptContent').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copié !';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copier le script';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>

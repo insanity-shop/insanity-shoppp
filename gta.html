@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onyx Menu GTA V — Insanity Shop</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    main { padding:110px 8% 80px; position:relative; z-index:1; max-width:960px; margin:0 auto; }
+
+    .back-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 24px;
+      background:rgba(192,38,211,0.1);
+      color:#d8b4fe; border:1px solid rgba(192,38,211,0.3);
+      border-radius:50px; font-size:0.88rem; font-weight:600;
+      text-decoration:none; margin-bottom:28px;
+      transition:background 0.2s;
+    }
+    .back-btn:hover { background:rgba(192,38,211,0.2); color:#fff; }
+
+    /* Hero */
+    .hero-banner {
+      width:100%; border-radius:20px; overflow:hidden;
+      margin-bottom:36px; position:relative;
+      border:1px solid rgba(192,38,211,0.25);
+      box-shadow:0 0 60px rgba(192,38,211,0.12);
+    }
+    .hero-banner img { width:100%; height:280px; object-fit:cover; object-position:center; display:block; }
+    .hero-banner-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(8,0,16,0.92) 0%, transparent 55%);
+      display:flex; flex-direction:column; justify-content:flex-end;
+      padding:28px 32px;
+    }
+    .hero-title {
+      font-size:clamp(1.8rem,4vw,2.6rem); font-weight:800;
+      background:linear-gradient(135deg,#f0abfc,#c026d3,#a855f7,#ef4444);
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+      line-height:1.2; margin-bottom:8px;
+    }
+    .hero-sub { color:#d1d5db; font-size:0.95rem; }
+    .badge-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+
+    /* Buy bar */
+    .buy-bar {
+      background:rgba(8,0,16,0.92);
+      border:1px solid rgba(192,38,211,0.25);
+      border-radius:16px; padding:20px 28px;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:16px;
+      margin-bottom:40px;
+    }
+    .buy-bar-price { font-size:1.5rem; font-weight:800;
+      background:linear-gradient(90deg,#c026d3,#a855f7,#ef4444);
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .buy-bar-price small { font-size:0.82rem; color:var(--muted); font-weight:400; -webkit-text-fill-color:var(--muted); }
+    .buy-bar-rating { color:#fbbf24; font-size:0.95rem; }
+    .buy-bar-rating span { color:var(--muted); font-size:0.8rem; }
+    .btn-buy {
+      padding:13px 32px;
+      background:linear-gradient(90deg,#c026d3,#a855f7,#dc2626);
+      color:#fff; border:none; border-radius:50px;
+      font-size:0.95rem; font-weight:700; cursor:pointer;
+      text-decoration:none; text-align:center;
+      transition:transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-buy:hover { transform:scale(1.03); box-shadow:0 0 24px rgba(192,38,211,0.5), 0 0 24px rgba(220,38,38,0.3); }
+
+    /* Sections */
+    .section-title {
+      font-size:1.15rem; font-weight:700; margin-bottom:18px;
+      display:flex; align-items:center; gap:10px; color:#e0b0ff;
+    }
+    .section-title .emoji { font-size:1.3rem; }
+
+    .feature-block {
+      background:rgba(8,0,16,0.92);
+      border:1px solid rgba(192,38,211,0.18);
+      border-radius:16px; padding:24px 28px;
+      margin-bottom:20px;
+    }
+    .feature-block:hover {
+      border-color:rgba(192,38,211,0.38);
+      box-shadow:0 6px 28px rgba(192,38,211,0.1);
+      transition:border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .feature-sub { font-size:0.82rem; font-weight:600; color:#a855f7; margin:14px 0 8px; text-transform:uppercase; letter-spacing:0.05em; }
+    .feature-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+    .feature-list li { font-size:0.87rem; color:#d1d5db; display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+    .feature-list li::before { content:'✓'; color:#22c55e; font-weight:700; flex-shrink:0; margin-top:1px; }
+
+    .intro-text { color:var(--muted); font-size:0.9rem; line-height:1.7; margin-bottom:0; }
+  </style>
+</head>
+<body>
+<div id="snow"></div>
+<header>
+  <a href="index.html" class="logo" data-sitename>INSANITY SHOP</a>
+  <nav>
+    <a href="index.html" class="btn-nav btn-home">← Accueil</a>
+    <a href="produits.html" class="btn-nav btn-home">Produits</a>
+    <a href="#" class="btn-nav btn-discord" data-discord rel="noopener noreferrer" target="_blank">Discord</a>
+  </nav>
+</header>
+
+<main>
+  <a href="produits.html" class="back-btn">← Retour aux produits</a>
+
+  <!-- Hero -->
+  <div class="hero-banner" data-reveal>
+    <img src="https://i.imgur.com/O3OChRy.png" alt="Onyx Menu GTA V" width="960" height="280">
+    <div class="hero-banner-overlay">
+      <div class="badge-row">
+        <span class="badge badge-green">UNDETECTED</span>
+        <span class="badge badge-purple">GTA V</span>
+        <span class="badge badge-gray">Updated today</span>
+      </div>
+      <div class="hero-title">👑 ONYX MENU — GTA V</div>
+      <div class="hero-sub">Conçu pour dominer, s'amuser et se protéger — feature list complète ci-dessous.</div>
+    </div>
+  </div>
+
+  <!-- Buy bar -->
+  <div class="buy-bar" data-reveal>
+    <div>
+      <div class="buy-bar-rating">★★★★★ <span>5.0 (34 avis)</span></div>
+      <div class="buy-bar-price">Prix sur Discord <small>/ ticket</small></div>
+    </div>
+    <a href="https://discord.gg/5npV5UWF3" class="btn-buy" rel="noopener noreferrer" target="_blank">Acheter sur Discord Onyx →</a>
+  </div>
+
+  <!-- Intro -->
+  <div class="feature-block" data-reveal>
+    <p class="intro-text">
+      Découvrez la puissance absolue avec <strong style="color:#d8b4fe;">Onyx Menu</strong>. Conçu pour dominer, s'amuser et se protéger,
+      Onyx offre une liste exhaustive de fonctionnalités pour <strong style="color:#d8b4fe;">Grand Theft Auto V</strong> — aussi bien en Online qu'en Story Mode.
+      Mis à jour après chaque patch Rockstar, indétectable et prêt à l'emploi.
+      <br><br>
+      <span style="color:#a855f7;font-weight:600;">🤝 Partenariat</span> <span style="color:var(--muted);">— Ce produit est vendu directement sur le Discord officiel Onyx. Clique sur le bouton ci-dessus pour rejoindre et ouvrir un ticket.</span>
+    </p>
+  </div>
+
+  <!-- SELF & PLAYER -->
+  <div class="feature-block" data-reveal>
+    <div class="section-title"><span class="emoji">🧍‍♂️</span> SELF &amp; PLAYER <span style="color:var(--muted);font-size:0.82rem;font-weight:400;">(Soi-même)</span></div>
+    <p class="intro-text" style="margin-bottom:16px;">Contrôlez votre personnage comme un véritable Dieu avec des options de survie, de mouvement et des pouvoirs uniques.</p>
+
+    <div class="feature-sub">Godmode &amp; Survie</div>
+    <ul class="feature-list">
+      <li>Godmode total</li>
+      <li>Semi-Godmode (Régénération instantanée)</li>
+      <li>Résistances spécifiques (Balles, Feu, Explosions, Mêlée, Noyade)</li>
+      <li>Auto-Heal</li>
+      <li>Pas de Ragdoll (No Ragdoll)</li>
+      <li>Désactivation des coups critiques (Headshots)</li>
+    </ul>
+
+    <div class="feature-sub">Visibilité</div>
+    <ul class="feature-list">
+      <li>Invisibilité totale</li>
+      <li>Invisibilité locale</li>
+      <li>Hors du Radar (Off The Radar)</li>
+    </ul>
+
+    <div class="feature-sub">Police &amp; Recherche</div>
+    <ul class="feature-list">
+      <li>Jamais Recherché (Never Wanted)</li>
+      <li>Geler le niveau de recherche</li>
+      <li>Définir les étoiles</li>
+      <li>Nettoyer le niveau instantanément</li>
+    </ul>
+
+    <div class="feature-sub">Mouvement Avancé</div>
+    <ul class="feature-list">
+      <li>Super Course (Vitesse modifiable)</li>
+      <li>Super Saut</li>
+      <li>Noclip (Passe-Muraille)</li>
+      <li>Caméra Libre (Freecam)</li>
+    </ul>
+
+    <div class="feature-sub">Pouvoirs Spéciaux &amp; Fun</div>
+    <ul class="feature-list">
+      <li>Mode Hulk (Détruisez les véhicules)</li>
+      <li>Cracheur de Feu</li>
+      <li>Force Jedi (Pousser les entités)</li>
+      <li>Ghost Rider (Joueur enflammé)</li>
+      <li>Mode Ant-Man (Miniature)</li>
+      <li>Mode Géant</li>
+      <li>Fausse Mort (Fake Death)</li>
+      <li>Ralenti Matrix (Slowmotion)</li>
+      <li>Mode Ivre</li>
+    </ul>
+
+    <div class="feature-sub">Utilitaires</div>
+    <ul class="feature-list">
+      <li>Radio à pied (Mobile Radio)</li>
+      <li>Anti-AFK (No Idle Kick)</li>
+      <li>Oxygène illimité</li>
+      <li>Clonage de joueur</li>
+      <li>Remplir l'inventaire (Gilets / Encas)</li>
+      <li>Passer les cinématiques et appels</li>
+      <li>Changer de modèle (Model Changer)</li>
+      <li>Éditeur de tenues (Outfit Editor)</li>
+      <li>Jouer des animations</li>
+      <li>Mouiller / Sécher les vêtements</li>
+    </ul>
+  </div>
+
+  <!-- VEHICLES -->
+  <div class="feature-block" data-reveal>
+    <div class="section-title"><span class="emoji">🚗</span> VEHICLES <span style="color:var(--muted);font-size:0.82rem;font-weight:400;">(Véhicules)</span></div>
+    <p class="intro-text" style="margin-bottom:16px;">Prenez le contrôle total de n'importe quel engin à Los Santos, modifiez ses performances physiques ou dotez-le d'armes de destruction massive.</p>
+
+    <div class="feature-sub">Apparition &amp; Gestion</div>
+    <ul class="feature-list">
+      <li>Spawner de véhicules complet</li>
+      <li>Sauvegarde de véhicules personnalisés</li>
+      <li>Convertir en véhicule personnel</li>
+      <li>Demander / Renvoyer le véhicule personnel</li>
+    </ul>
+
+    <div class="feature-sub">Invincibilité &amp; Réparation</div>
+    <ul class="feature-list">
+      <li>Godmode Véhicule</li>
+      <li>Réparation automatique (Repair Loop)</li>
+      <li>Garder le véhicule réparé (Keep Fixed)</li>
+    </ul>
+
+    <div class="feature-sub">Performance &amp; Physique</div>
+    <ul class="feature-list">
+      <li>Multiplicateur de moteur (Engine Multiplier)</li>
+      <li>Conduire sur l'eau (Drive on Water)</li>
+      <li>Retournement automatique (Auto-flip)</li>
+      <li>Mode Drift (Pneus lisses)</li>
+      <li>Adhérence parfaite (Sticky Tires)</li>
+      <li>Véhicule Lourd (Mode Tank / Heavy Vehicle)</li>
+    </ul>
+
+    <div class="feature-sub">Pouvoirs Spéciaux</div>
+    <ul class="feature-list">
+      <li>Armes sur le véhicule (Tirer avec la voiture)</li>
+      <li>Voiture Volante (Flying Car)</li>
+      <li>Voiture Fantôme (Ghost Mode)</li>
+      <li>Mode Rampe (Ramp Mode)</li>
+      <li>Champ de force anti-véhicules (Forcefield)</li>
+      <li>Aimant Cargobob universel</li>
+      <li>Impulsion IEM (EMP Pulse pour éteindre les autres voitures)</li>
+    </ul>
+
+    <div class="feature-sub">Acrobaties &amp; Boosts</div>
+    <ul class="feature-list">
+      <li>Saut de véhicule</li>
+      <li>Backflip / Frontflip</li>
+      <li>Tonneaux (Barrel Rolls)</li>
+      <li>Horn Boost (Propulsion au klaxon)</li>
+    </ul>
+
+    <div class="feature-sub">Customisation Instantanée</div>
+    <ul class="feature-list">
+      <li>Amélioration au maximum (Max Upgrade)</li>
+      <li>Peinture Arc-en-ciel</li>
+      <li>Fumée de pneu Arc-en-ciel</li>
+      <li>Éditeur de plaque d'immatriculation</li>
+    </ul>
+
+    <div class="feature-sub">Contrôles Distants</div>
+    <ul class="feature-list">
+      <li>Éjecter les passagers</li>
+      <li>Couper le moteur des autres (Kill Engine)</li>
+      <li>Contrôle des portes et fenêtres</li>
+    </ul>
+  </div>
+
+  <!-- RECOVERY -->
+  <div class="feature-block" data-reveal>
+    <div class="section-title"><span class="emoji">💰</span> RECOVERY &amp; PROGRESSION <span style="color:var(--muted);font-size:0.82rem;font-weight:400;">(Argent &amp; Niveaux)</span></div>
+    <p class="intro-text" style="margin-bottom:16px;">Évitez le grind fastidieux. Onyx vous permet d'obtenir ce que vous voulez, quand vous le voulez.</p>
+
+    <div class="feature-sub">Heist Control (Braquages)</div>
+    <ul class="feature-list">
+      <li>Éditeur complet pour le braquage de Cayo Perico</li>
+      <li>Éditeur Diamond Casino Heist</li>
+      <li>Éditeur Doomsday Heist</li>
+      <li>Éditeur Braquages d'appartements</li>
+      <li>Terminer avec le gain maximum en un clic</li>
+    </ul>
+
+    <div class="feature-sub">Drop &amp; RP</div>
+    <ul class="feature-list">
+      <li>Drop d'argent</li>
+      <li>Drop de RP (Reputation)</li>
+    </ul>
+
+    <div class="feature-sub">Progression</div>
+    <ul class="feature-list">
+      <li>Définir le rang (Set Level / Rank)</li>
+      <li>Débloquer les véhicules des DLC</li>
+      <li>LSC Customs Bypass (Contourner les restrictions de customisation)</li>
+    </ul>
+
+    <div class="feature-sub">Activités</div>
+    <ul class="feature-list">
+      <li>Modification des récompenses d'activités quotidiennes</li>
+      <li>Manipulation du Casino (Machines à sous, Roue de la fortune)</li>
+    </ul>
+  </div>
+
+  <!-- PROTECTIONS -->
+  <div class="feature-block" data-reveal>
+    <div class="section-title"><span class="emoji">🛡️</span> PROTECTIONS &amp; ANTICHEAT BYPASS</div>
+    <p class="intro-text" style="margin-bottom:16px;">Une armure impénétrable contre les autres modders et les systèmes de détection.</p>
+
+    <ul class="feature-list">
+      <li>Anticheat Bypass — Contournement natif et mis à jour des détections Rockstar</li>
+      <li>Bloqueurs (Blockers) — Protection contre les crashs envoyés par les autres modders</li>
+      <li>Kick Protections — Protection contre les expulsions de session (Host Kick, Script Kick, etc.)</li>
+      <li>Event Hooks — Blocage des événements réseau malveillants, des gels (Freezes) et des attaches d'objets non désirées</li>
+    </ul>
+  </div>
+
+  <!-- NETWORK -->
+  <div class="feature-block" data-reveal>
+    <div class="section-title"><span class="emoji">🌐</span> NETWORK &amp; PLAYERS <span style="color:var(--muted);font-size:0.82rem;font-weight:400;">(Multijoueur)</span></div>
+    <p class="intro-text" style="margin-bottom:16px;">Gérez votre session d'une main de maître. Punissez les joueurs toxiques ou aidez vos amis.</p>
+
+    <div class="feature-sub">Trolling &amp; Punitions</div>
+    <ul class="feature-list">
+      <li>Crash ciblé d'un joueur</li>
+      <li>Expulsion de la session (Kick)</li>
+      <li>Tuer, Brûler, Exploser en boucle</li>
+      <li>Emprisonner en cage</li>
+    </ul>
+
+    <div class="feature-sub">Téléportation &amp; Suivi</div>
+    <ul class="feature-list">
+      <li>Se téléporter sur un joueur</li>
+      <li>Téléporter un joueur à soi</li>
+      <li>Mode Spectateur</li>
+    </ul>
+
+    <div class="feature-sub">Session Control</div>
+    <ul class="feature-list">
+      <li>Custom Matchmaking (Rejoindre des sessions spécifiques)</li>
+      <li>Forcer le rôle d'hôte de session (Host Force)</li>
+      <li>Déclenchement d'événements aléatoires dans la session</li>
+    </ul>
+
+    <div class="feature-sub">Griefing Tools</div>
+    <ul class="feature-list">
+      <li>Attacher des objets sur un joueur</li>
+      <li>Retirer les armes d'un joueur</li>
+      <li>Envoyer des mercenaires / braqueurs</li>
+    </ul>
+  </div>
+
+  <!-- CTA bottom -->
+  <div class="buy-bar" data-reveal style="margin-top:10px;margin-bottom:0;">
+    <div style="color:var(--muted);font-size:0.88rem;">Prêt à dominer Los Santos ?</div>
+    <a href="https://discord.gg/5npV5UWF3" class="btn-buy" rel="noopener noreferrer" target="_blank">Acheter sur Discord Onyx →</a>
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 <span data-sitename>Insanity Shop</span></span>
+  <span><a href="index.html">Accueil</a> · <a href="produits.html">Produits</a> · <a href="status.html">Status</a> · <a href="#" data-discord rel="noopener noreferrer" target="_blank">Discord</a></span>
+  <span>For educational purposes only</span>
+</footer>
+
+<div id="cookie-banner">
+  <span>Ce site utilise des cookies. <a href="cgv.html">En savoir plus</a></span>
+  <button id="accept-cookies">Accepter</button>
+</div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>
